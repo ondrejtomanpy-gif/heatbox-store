@@ -246,13 +246,130 @@
   </section>
 
   <!-- Patička -->
-  <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500 px-4">
-    <p>© <span id="year"></span> HeatBox™ CZ • Všechna práva vyhrazena</p>
-    <p class="mt-2">Obchodní podmínky | Ochrana osobních údajů | Kontakt: podpora@tvojedomena.cz</p>
+  <footer class="border-t border-slate-800 py-10 text-center text-xs text-slate-400 px-4">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <p class="text-slate-300 font-semibold">
+        Ondřej Toman • Sídlo: [ULICE A Č.P., PSČ OBEC] • IČO: [DOPLNIT IČO]
+      </p>
+      <p class="text-slate-500">
+        Fyzická osoba zapsaná v živnostenském rejstříku • Nejsem plátce DPH
+      </p>
+      <p class="pt-2">
+        <button type="button" onclick="openLegalModal('terms')" class="underline hover:text-orange-400 transition">
+          Obchodní podmínky a reklamace
+        </button>
+        <span class="mx-2 text-slate-600">|</span>
+        <button type="button" onclick="openLegalModal('privacy')" class="underline hover:text-orange-400 transition">
+          Ochrana osobních údajů (GDPR)
+        </button>
+        <span class="mx-2 text-slate-600">|</span>
+        <button type="button" onclick="openLegalModal('contact')" class="underline hover:text-orange-400 transition">
+          Kontakt
+        </button>
+      </p>
+      <p class="pt-2 text-slate-500">
+        © <span id="year"></span> HeatBox™ CZ • Všechna práva vyhrazena
+      </p>
+    </div>
   </footer>
+
+  <!-- Modální okno pro právní dokumenty a kontakt -->
+  <div
+    id="legalModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legalModalTitle"
+  >
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 text-left shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <h2 id="legalModalTitle" class="text-xl font-black text-white"></h2>
+        <button
+          type="button"
+          onclick="closeLegalModal()"
+          class="text-slate-400 hover:text-white text-2xl leading-none px-2"
+          aria-label="Zavřít okno"
+        >
+          ×
+        </button>
+      </div>
+      <div id="legalModalBody" class="mt-4 space-y-3 text-sm text-slate-300 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-slate-800 flex justify-end">
+        <button
+          type="button"
+          onclick="closeLegalModal()"
+          class="bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-sm transition"
+        >
+          Zavřít
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const legalContent = {
+      terms: {
+        title: "Obchodní podmínky, odstoupení a reklamace",
+        html: `
+          <p><strong class="text-white">1. Prodávající:</strong> Ondřej Toman, se sídlem [ULICE A Č.P., PSČ OBEC], IČO: [DOPLNIT IČO], podnikající jako fyzická osoba zapsaná v živnostenském rejstříku. Nejsem plátce DPH.</p>
+          <p><strong class="text-white">2. Zboží a ceny:</strong> Předmětem prodeje je samoohřívací obědový box HeatBox™ Pro a příslušenství dle zvolené varianty. Všechny uvedené ceny jsou konečné. Doprava po ČR je zdarma.</p>
+          <p><strong class="text-white">3. Platba a doručení:</strong> Platba probíhá online platební kartou nebo podporovanou peněženkou prostřednictvím platební brány Stripe. Zboží odesíláme obvykle do 48 hodin od připsání platby; předpokládaná doba doručení je 7–12 pracovních dnů.</p>
+          <p><strong class="text-white">4. Odstoupení od smlouvy do 14 dnů:</strong> Spotřebitel má právo odstoupit od kupní smlouvy bez udání důvodu do 14 dnů ode dne převzetí zboží. Odstoupení lze oznámit e-mailem na <span class="text-orange-400">[DOPLNIT E-MAIL]</span>. Zboží musí být vráceno nepoškozené a kompletní na adresu <span class="text-orange-400">[DOPLNIT ADRESU PRO VRÁCENÍ]</span>. Kupní cenu vrátíme nejpozději do 14 dnů od odstoupení stejným platebním prostředkem.</p>
+          <p><strong class="text-white">5. Reklamace a záruka:</strong> Na zboží se vztahuje zákonná záruka 24 měsíců od převzetí. V případě závady nás kontaktujte na <span class="text-orange-400">[DOPLNIT E-MAIL]</span> a uveďte číslo objednávky / Session ID; reklamaci vyřídíme nejpozději do 30 dnů.</p>
+          <p><strong class="text-white">6. Mimosoudní řešení sporů:</strong> Subjektem mimosoudního řešení spotřebitelských sporů je Česká obchodní inspekce (<span class="text-slate-200">www.coi.cz</span>).</p>
+        `
+      },
+      privacy: {
+        title: "Ochrana osobních údajů (GDPR)",
+        html: `
+          <p><strong class="text-white">1. Správce osobních údajů:</strong> Ondřej Toman, IČO: [DOPLNIT IČO], sídlo: [ULICE A Č.P., PSČ OBEC], e-mail: <span class="text-orange-400">[DOPLNIT E-MAIL]</span>.</p>
+          <p><strong class="text-white">2. Rozsah zpracovávaných údajů:</strong> Jméno a příjmení, doručovací adresa, e-mailová adresa, telefonní číslo a údaje nezbytné k evidenci a vyřízení objednávky.</p>
+          <p><strong class="text-white">3. Účel a právní základ:</strong> Údaje zpracováváme za účelem uzavření a splnění kupní smlouvy (doručení objednávky, komunikace se zákazníkem) a splnění zákonných daňových a účetních povinností.</p>
+          <p><strong class="text-white">4. Příjemci údajů:</strong> Údaje předáváme pouze subjektům nezbytným pro provoz obchodu — zejména platební bráně Stripe, dopravcům doručujícím zásilku a účetním/technickým nástrojům pro správu objednávek.</p>
+          <p><strong class="text-white">5. Práva subjektu údajů:</strong> Máte právo na přístup ke svým osobním údajům, jejich opravu, výmaz (pokud nebrání zákonná archivační povinnost), omezení zpracování a právo podat stížnost u Úřadu pro ochranu osobních údajů (<span class="text-slate-200">www.uoou.cz</span>).</p>
+        `
+      },
+      contact: {
+        title: "Kontaktní údaje",
+        html: `
+          <p><strong class="text-white">Provozovatel:</strong> Ondřej Toman</p>
+          <p><strong class="text-white">Sídlo:</strong> [ULICE A Č.P., PSČ OBEC]</p>
+          <p><strong class="text-white">IČO:</strong> [DOPLNIT IČO] (nejsem plátce DPH)</p>
+          <p><strong class="text-white">E-mail pro zákaznickou podporu a reklamace:</strong> <span class="text-orange-400">[DOPLNIT E-MAIL]</span></p>
+          <p><strong class="text-white">Telefon:</strong> <span class="text-orange-400">[DOPLNIT TELEFON]</span></p>
+        `
+      }
+    };
+
+    const modal = document.getElementById("legalModal");
+    const modalTitle = document.getElementById("legalModalTitle");
+    const modalBody = document.getElementById("legalModalBody");
+
+    function openLegalModal(type) {
+      const item = legalContent[type];
+      if (!item) return;
+      modalTitle.textContent = item.title;
+      modalBody.innerHTML = item.html;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLegalModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeLegalModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeLegalModal();
+      }
+    });
   </script>
 </body>
 </html>
